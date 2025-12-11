@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товарів | Dopamine</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="catalog.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Головна навігація -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">DOPAMINE</a>
+            <ul class="nav__list" id="navMenu">
+                <li class="nav__item"><a href="index.html" class="nav__link">Головна</a></li>
+                <li class="nav__item"><a href="catalog.html" class="nav__link active">Каталог</a></li>
+                <li class="nav__item"><a href="index.html#about" class="nav__link">Про нас</a></li>
+                <li class="nav__item"><a href="index.html#contact" class="nav__link">Контакти</a></li>
+            </ul>
+            <div class="nav__actions">
+                <button class="cart-button" id="cartButton" aria-label="Кошик">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="nav__toggle" id="navToggle" aria-label="Меню навігації">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Кошик (модальне вікно) -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal__content">
+            <div class="cart-modal__header">
+                <h3>Ваш кошик</h3>
+                <button class="cart-modal__close" id="cartClose">&times;</button>
+            </div>
+            <div class="cart-modal__body" id="cartItems">
+                <!-- Товари будуть додаватись сюди динамічно -->
+                <p class="cart-empty" id="cartEmpty">Кошик порожній</p>
+            </div>
+            <div class="cart-modal__footer">
+                <div class="cart-total">
+                    <span>Загальна сума:</span>
+                    <span class="cart-total__price" id="cartTotal">0 ₴</span>
+                </div>
+                <button class="button button--primary" id="checkoutBtn">Оформити замовлення</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="catalog-page">
+        <!-- Герой-секція каталогу -->
+        <section class="catalog-hero">
+            <div class="container">
+                <h1 class="catalog-hero__title">Каталог товарів</h1>
+                <p class="catalog-hero__subtitle">Знайдіть свій ідеальний стиль</p>
+            </div>
+        </section>
+
+        <!-- Сортування -->
+        <section class="catalog-controls">
+            <div class="container">
+                <div class="sorting">
+                    <label for="sortSelect">Сортування:</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="default">За замовчуванням</option>
+                        <option value="price-asc">Від дешевих до дорогих</option>
+                        <option value="price-desc">Від дорогих до дешевих</option>
+                        <option value="new">Спочатку нові</option>
+                        <option value="popular">По популярності</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Основна секція з товарами -->
+        <section class="catalog-main">
+            <div class="container">
+                <div class="catalog-products">
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Товари будуть додаватись сюди через JavaScript -->
+                    </div>
+                    
+                    <!-- Пагінація -->
+                    <div class="pagination" id="pagination">
+                        <button class="pagination-btn prev" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="pagination-numbers"></div>
+                        <button class="pagination-btn next">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Підвал сайту -->
+    <footer class="footer">
+        <div class="footer__container container">
+            <div class="footer__brand">
+                <a href="index.html" class="footer__logo">DOPAMINE</a>
+                <p class="footer__tagline">Стиль, який дарує емоції.</p>
+            </div>
+            <div class="footer__social">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+            </div>
+            <p class="footer__copy">&copy; <span id="currentYear"></span> Dopamine. Всі права захищені.</p>
+        </div>
+    </footer>
+
+    <!-- Скрипти -->
+    <script src="script.js"></script>
+    <script src="catalog.js"></script>
+</body>
+</html>
